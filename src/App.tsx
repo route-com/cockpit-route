@@ -139,6 +139,9 @@ import {
   resolvePlatformIdFromPage,
 } from './utils/accountSyncEvents';
 
+const CombinedUsagePage = lazy(() =>
+  import('./components/usage/CombinedTokenUsage').then((module) => ({ default: module.CombinedUsagePage })),
+);
 const DashboardPage = lazy(() =>
   import('./pages/DashboardPage').then((module) => ({ default: module.DashboardPage })),
 );
@@ -256,6 +259,7 @@ const LogViewerModal = lazy(() =>
 const ACTIVE_PAGE_STORAGE_KEY = 'agtools.active_page';
 const RENDERABLE_PAGE_VALUES: readonly Page[] = [
   'dashboard',
+  'combined-usage',
   'api-relay',
   'overview',
   'gemini-desktop',
@@ -3849,6 +3853,9 @@ function MainApp() {
               onOpenPlatformLayout={openPlatformLayoutModal}
               onEasterEggTriggerClick={handleBreakoutEntryTriggerClick}
             />
+          </VisibleBootPage>
+          <VisibleBootPage when={page === 'combined-usage'}>
+            <CombinedUsagePage />
           </VisibleBootPage>
           <VisibleBootPage when={page === 'api-relay'}>
             <ApiKeyFunPage />

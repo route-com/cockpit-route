@@ -1,5 +1,5 @@
 import { openProxyManagement } from '../../utils/proxyManagementNavigation';
-import { Settings, Rocket, GaugeCircle, LayoutGrid, SlidersHorizontal, FileText, ChevronDown, PanelLeftClose, PanelLeftOpen, ShieldCheck, Globe2 } from 'lucide-react';
+import { ChartNoAxesCombined, Settings, Rocket, GaugeCircle, LayoutGrid, SlidersHorizontal, FileText, ChevronDown, PanelLeftClose, PanelLeftOpen, ShieldCheck, Globe2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useState, useRef, useCallback, useEffect, useLayoutEffect, useMemo, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
@@ -92,7 +92,7 @@ const PAGE_PLATFORM_MAP: Partial<Record<Page, PlatformId>> = {
 };
 
 const APP_DISPLAY_NAME =
-  import.meta.env.VITE_COCKPIT_TOOLS_PROFILE === 'dev' ? 'cockpit route1.0.0 Dev' : 'cockpit route1.0.0';
+  import.meta.env.VITE_COCKPIT_TOOLS_PROFILE === 'dev' ? 'cockpit route1.1.0 Dev' : 'cockpit route1.1.0';
 
 const CLASSIC_NAV_MIN_SCALE = 0.85;
 const CLASSIC_NAV_SCALE_EPSILON = 0.004;
@@ -1029,6 +1029,21 @@ export function SideNav({
             <span className="nav-item-text">{t('nav.morePlatforms', '更多平台')}</span>
           ) : !isClassicLayout ? (
             <span className="tooltip">{t('nav.morePlatforms', '更多平台')}</span>
+          ) : null}
+        </button>
+
+        <button
+          type="button"
+          className={`nav-item ${page === 'combined-usage' && !shouldLockActiveOnMore ? 'active' : ''}`}
+          aria-current={page === 'combined-usage' ? 'page' : undefined}
+          onClick={() => { setShowMore(false); setPage('combined-usage'); }}
+          title={t('combinedUsage.title')}
+        >
+          <ChartNoAxesCombined size={isClassicLayout ? classicMainIconSize : 20} />
+          {showClassicLabels ? (
+            <span className="nav-item-text">{t('combinedUsage.title')}</span>
+          ) : !isClassicLayout ? (
+            <span className="tooltip">{t('combinedUsage.title')}</span>
           ) : null}
         </button>
 

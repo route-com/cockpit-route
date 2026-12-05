@@ -809,7 +809,7 @@
         "failed": "Gagal terhubung ke Codex: {{error}}"
       }
     },
-    "appName": "cockpit route1.0.0",
+    "appName": "cockpit route1.1.0",
     "collapse": "Ciutkan",
     "confirmDelete": "Konfirmasi Hapus",
     "confirmDeleteTag": "Konfirmasi Hapus Tag",
@@ -1889,7 +1889,7 @@
       "proxyUrlRequired": "URL Proxy tidak boleh kosong saat proxy global diaktifkan."
     },
     "about": {
-      "appName": "cockpit route1.0.0",
+      "appName": "cockpit route1.1.0",
       "slogan": "Solusi Akun Profesional",
       "author": "Pengembang",
       "wechat": "WeChat​",

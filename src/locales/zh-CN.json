@@ -1,4 +1,57 @@
 {
+  "dashboardTransfer": {
+    "export": "导出所有账号",
+    "import": "导入所有账号",
+    "saveTitle": "保存账号 JSON（含明文登录凭证，请私下保管）",
+    "exporting": "正在导出账号…",
+    "importing": "正在读取账号备份…",
+    "progress": "正在导入 {{platform}}…",
+    "empty": "没有可导出的账号。绑定设备的账号需要在新设备上登录。",
+    "saved": "已导出 {{count}} 个可迁移账号。请私下保管含明文登录凭证的文件。Grok、Gemini Desktop 和 ChatGPT 网页套餐记录需在新设备重新添加。",
+    "restored": "已导入 {{count}} 个账号，已存在 {{existing}} 个。",
+    "partial": "部分记录未导入，请检查这些平台：{{platforms}}。",
+    "saveFailed": "导出失败，请检查账号列表和所选位置的写入权限。",
+    "openFailed": "导入失败，请选择「导出所有账号」生成的 JSON，并确认文件可读取。"
+  },
+  "analysis": {
+    "speed": "输出速度与等待",
+    "speedNote": "Codex 字符/秒按最终回复的 Unicode 字符数除以整轮耗时，包含等待、工具调用和思考。流式速率按有效样本的输出 Token 总数除以生成时间总和。仅采样所选时段：近期最多 8 个会话，Codex 每个读取末尾 2 MiB，反重力每个最多 128 条生成记录；网关使用最近一页请求。没有计时数据时显示 —。",
+    "measure": "测量来源",
+    "rate": "加权速度",
+    "first": "首响应中位数",
+    "coverage": "样本（速度 / 首响应）",
+    "charRate": "Codex · 最终回复 / 整轮",
+    "codexRate": "Codex · 已匹配网关请求",
+    "agRate": "Antigravity · 流式输出",
+    "charUnit": " 字符/秒",
+    "input": "输入",
+    "output": "输出",
+    "cache": "缓存",
+    "thinking": "思考",
+    "activity": "活动量",
+    "cost": "参考费用 USD",
+    "turns": "回合",
+    "requests": "请求",
+    "countNote": "Codex 缓存列为已缓存输入，Antigravity 为缓存读写之和。实测合计使用各应用原始总量。参考费用按模型 API 价格估算。",
+    "trend": "每日实测 Token 趋势",
+    "models": "按模型和应用",
+    "model": "模型"
+  },
+  "workspaceQuotas": {
+    "personal": "个人工作区",
+    "authorize": "登录此工作区",
+    "chooseSpace": "在授权页选择这一行对应的工作区，登录完成后刷新。",
+    "title": "所有工作区额度",
+    "login": "登录账号",
+    "space": "工作区",
+    "plan": "套餐",
+    "quota": "剩余额度 · 重置",
+    "partial": "未能获得完整工作区目录，仅展示已识别的空间。",
+    "noWindow": "未返回额度窗口",
+    "empty": "未发现可识别的工作区",
+    "signIn": "请先添加一个 Codex OAuth 登录账号。",
+    "failed": "读取工作区失败，请检查登录状态和网络后刷新。"
+  },
   "combinedUsage": {
     "importWarnings": "扫描有 {{count}} 条警告，仅合并可读取的记录。",
     "import": "合并导入用量",
@@ -824,7 +877,7 @@
         "failed": "接入 Codex 失败：{{error}}"
       }
     },
-    "appName": "cockpit route1.0.0",
+    "appName": "cockpit route1.1.0",
     "collapse": "收起",
     "confirmDelete": "确认删除",
     "confirmDeleteTag": "确认删除标签",
@@ -2322,7 +2375,7 @@
       "proxyUrlRequired": "启用全局代理时，代理地址不能为空。"
     },
     "about": {
-      "appName": "cockpit route1.0.0",
+      "appName": "cockpit route1.1.0",
       "slogan": "专业账号管理解决方案",
       "author": "主作者",
       "wechat": "微信公众号",

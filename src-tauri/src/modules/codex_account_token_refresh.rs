@@ -644,7 +644,7 @@ pub fn is_pending_oauth_account(account: &CodexAccount) -> bool {
             .unwrap_or(false)
 }
 
-fn is_standard_oauth_account(account: &CodexAccount) -> bool {
+pub(crate) fn is_standard_oauth_account(account: &CodexAccount) -> bool {
     !account.is_api_key_auth()
         && account.agent_identity.is_none()
         && !is_pending_oauth_account(account)

@@ -318,6 +318,13 @@ fn write_private_string_atomic_internal(path: &Path, content: &str) -> Result<()
     Ok(())
 }
 
+/// Write a user-selected credential export without creating or removing a sibling backup.
+pub fn write_private_export(path: &Path, content: &str) -> Result<(), String> {
+    let lock = path_write_lock(path)?;
+    let _guard = lock.lock().map_err(|_| "文件写入锁已损坏".to_string())?;
+    write_private_string_atomic_internal(path, content)
+}
+
 pub fn write_string_atomic(path: &Path, content: &str) -> Result<(), String> {
     let lock = path_write_lock(path)?;
     let _guard = lock.lock().map_err(|_| "文件写入锁已损坏".to_string())?;

@@ -778,6 +778,10 @@ fn build_subscription_headers(
 async fn fetch_subscription_account_check(
     account: &CodexAccount,
 ) -> Result<SubscriptionStatusSnapshot, String> {
+    parse_account_check_snapshot(&fetch_workspace_directory(account).await?, account)
+}
+
+async fn fetch_workspace_directory(account: &CodexAccount) -> Result<serde_json::Value, String> {
     let builder = reqwest::Client::builder().timeout(std::time::Duration::from_secs(20));
     let client = crate::modules::codex_proxy_runtime::client_builder(account, builder)
         .await?
@@ -825,7 +829,7 @@ async fn fetch_subscription_account_check(
 
     let payload: serde_json::Value =
         serde_json::from_str(&body).map_err(|e| format!("订阅账号信息 JSON 解析失败: {}", e))?;
-    parse_account_check_snapshot(&payload, account)
+    Ok(payload)
 }
 
 async fn fetch_subscriptions_snapshot(
@@ -2505,3 +2509,6 @@ async fn refresh_all_quotas_with_options(
     )
     .await
 }
+
+#[path = "codex_workspace_quotas.rs"]
+pub mod workspace_quotas;
