@@ -6,6 +6,7 @@ route-com 基于 jlcodes99 的 Cockpit Tools v1.5.6 制作的非商业衍生版�
 
 已发布的 1.0.0 可从 [Route 版发布页](https://github.com/route-com/cockpit-route/releases/tag/v1.0.0) 下载 Apple Silicon 版。它与原版共用本机 Cockpit 数据，切换使用前请退出另一个版本。此版本通过发布页手动更新。
 
+- **仪表盘 → 导出所有账号 / 导入所有账号**。把生成的 JSON 私下传到另一台电脑，在 Cockpit 中选择导入。文件含明文登录凭证。Grok、Gemini Desktop 的设备会话和 Codex 的 ChatGPT 网页套餐记录需要在新设备上重新添加。
 - **左侧栏 → 综合 Token 用量**（在「更多平台」下方）。按同一时间范围查看 Codex 本地会话与 Antigravity 的实测合计、各自用量和额外估算值。也可以从 Codex 的会话用量详情进入。
 - **Codex → 账号总览 → 所有工作区额度**。选择登录账号即可查看各工作区返回的额度窗口和重置时间。服务未授权的空间会单独标明。
 - 综合用量新增按日趋势、按模型明细、缓存、估算费用与速度样本。Codex 的最终回复按整轮耗时计算字符/秒，含工具和等待时间；有流式计时的请求另列 Token/秒和首 Token 等待中位数。

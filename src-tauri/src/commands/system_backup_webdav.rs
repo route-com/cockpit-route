@@ -560,8 +560,12 @@ pub async fn windows_elevated_close_processes(pids: Vec<u32>) -> Result<u32, Str
 
 /// 保存文本文件
 #[tauri::command]
-pub async fn save_text_file(path: String, content: String) -> Result<(), String> {
-    modules::atomic_write::write_string_atomic(std::path::Path::new(&path), &content)
+pub async fn save_text_file(path: String, content: String, private_export: Option<bool>) -> Result<(), String> {
+    let path = std::path::Path::new(&path);
+    if private_export == Some(true) {
+        return modules::atomic_write::write_private_export(path, &content);
+    }
+    modules::atomic_write::write_string_atomic(path, &content)
 }
 
 /// 获取下载目录

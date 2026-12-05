@@ -1,3 +1,4 @@
+import { DashboardAccountTransfer } from '../components/DashboardAccountTransfer';
 import {
   getRecommendedCodebuddyAccount,
   getRecommendedCodebuddyCnAccount,
@@ -300,6 +301,7 @@ export function DashboardPage({
   const antigravityRuntimeTarget = useAntigravityRuntimeTarget();
   const relayBalanceDisabled = useCodexRelayBalanceDisabled();
   const [showAllAccounts, setShowAllAccounts] = React.useState(false);
+  const [accountImportRevision, setAccountImportRevision] = React.useState(0);
   const [prefetchLoading, setPrefetchLoading] = React.useState(true);
 
   const [tagModalState, setTagModalState] = React.useState<{ accountId: string; platform: PlatformId | 'codebuddy_cn'; tags: string[] } | null>(null);
@@ -693,7 +695,7 @@ export function DashboardPage({
     return () => {
       disposed = true;
     };
-  }, []);
+  }, [accountImportRevision]);
 
   React.useEffect(() => {
     void fetchAgCurrent(antigravityRuntimeTarget);
@@ -3826,6 +3828,7 @@ export function DashboardPage({
           <ManualHelpIconButton className="header-action-btn dashboard-manual-btn dashboard-title-manual-btn" />
         </div>
         <div className="dashboard-top-actions">
+          <DashboardAccountTransfer onImported={() => setAccountImportRevision(n => n + 1)} />
           <button type="button" className="header-action-btn" onClick={() => setShowAllAccounts((current) => !current)}>
             <span>{t(showAllAccounts ? 'common.back' : 'dashboard.viewAllAccounts')}</span>
           </button>

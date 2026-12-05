@@ -19,7 +19,7 @@ import * as minimaxCodeService from './minimaxCodeService';
 import * as zedService from './zedService';
 import type { ClaudeAccount } from '../types/claude';
 
-type AccountWithId = { id: string };
+type AccountWithId = { id: string; email?: string | null };
 
 async function listClaudeManagerTransferAccounts(): Promise<AccountWithId[]> {
   const accounts = await claudeService.listClaudeAccounts();
@@ -174,6 +174,8 @@ export interface AccountTransferPlatformImportDetail {
   imported_count: number;
   skipped: boolean;
   error?: string;
+  existing_count?: number;
+  unimported_count?: number;
 }
 
 export interface AccountTransferImportResult {
@@ -197,6 +199,8 @@ export interface AccountTransferImportProgressDetail {
   expected_count: number;
   imported_count: number;
   error?: string;
+  existing_count?: number;
+  unimported_count?: number;
 }
 
 export interface AccountTransferImportProgress {
@@ -210,6 +214,7 @@ export interface AccountTransferImportProgress {
 }
 
 export interface AccountTransferImportOptions {
+  preserveExisting?: boolean;
   onProgress?: (progress: AccountTransferImportProgress) => void;
 }
 
@@ -285,7 +290,6 @@ function estimatePayloadCount(payload: AccountTransferPlatformPayload): number {
 
 async function exportPlatformPayload(
   platform: PlatformId,
-  _purpose: 'transfer' | 'backup',
 ): Promise<AccountTransferPlatformPayload> {
   const adapter = PLATFORM_ADAPTERS[platform];
   if (!adapter) {
@@ -314,10 +318,13 @@ async function exportPlatformPayload(
   };
 }
 
-export async function buildAccountTransferBundle(purpose: 'transfer' | 'backup' = 'transfer'): Promise<AccountTransferBundle> {
+export async function buildAccountTransferBundle(purpose: 'transfer' | 'backup' | 'portable' = 'transfer'): Promise<AccountTransferBundle> {
   const entries: Array<readonly [PlatformId, AccountTransferPlatformPayload]> = [];
   for (const platform of ALL_PLATFORM_IDS) {
-    const payload = await exportPlatformPayload(platform, purpose);
+    // These alternate app entries read the same native account store. The
+    // dashboard transfers the full store once; selective backups retain aliases.
+    const isSharedAlias = purpose === 'portable' && sharedStoreOwner(platform) !== platform;
+    const payload = isSharedAlias ? { account_count: 0, exported_data: [] } : await exportPlatformPayload(platform);
     entries.push([platform, payload] as const);
   }
 
@@ -336,7 +343,7 @@ export async function buildAccountTransferBundle(purpose: 'transfer' | 'backup' 
     version: ACCOUNT_TRANSFER_VERSION,
     exported_at: new Date().toISOString(),
     summary: {
-      platform_count: ALL_PLATFORM_IDS.length,
+      platform_count: purpose === 'portable' ? entries.filter(([, payload]) => payload.account_count > 0).length : ALL_PLATFORM_IDS.length,
       account_count: accountCount,
     },
     platforms,
@@ -383,6 +390,21 @@ function parseAccountTransferBundle(jsonContent: string): Record<PlatformId, Acc
   }
 
   return platforms;
+}
+
+function sharedStoreOwner(platform: PlatformId): PlatformId {
+  if (platform === 'antigravity_ide') return 'antigravity';
+  if (platform === 'trae_cn' || platform === 'trae_solo' || platform === 'trae_solo_cn') return 'trae';
+  return platform;
+}
+
+function importIdentity(platform: PlatformId, value: unknown): string | undefined {
+  if (!isRecord(value)) return undefined;
+  // Antigravity exports its stable email instead of its device-local ID.
+  if (sharedStoreOwner(platform) === 'antigravity' && typeof value.email === 'string') {
+    return value.email.trim().toLowerCase() || undefined;
+  }
+  return typeof value.id === 'string' && value.id ? value.id : undefined;
 }
 
 export async function importAllAccountsFromTransferJson(
@@ -460,10 +482,27 @@ export async function importAllAccountsFromTransferJson(
     emitProgress(platform);
 
     try {
-      const imported = await adapter.importFromJson(JSON.stringify(data));
+      let pending = data;
+      let existingCount = 0;
+      if (options.preserveExisting && Array.isArray(data)) {
+        const known = new Set((await adapter.listAccounts()).map(a => importIdentity(platform, a)).filter(Boolean));
+        const missing = data.filter(row => {
+          const key = importIdentity(platform, row);
+          if (!key) return true;
+          if (known.has(key)) return false;
+          known.add(key);
+          return true;
+        });
+        pending = missing;
+        existingCount = data.length - missing.length;
+      }
+      const imported = Array.isArray(pending) && pending.length === 0
+        ? [] : await adapter.importFromJson(JSON.stringify(pending));
       progressDetails[detailIndex] = {
         ...progressDetails[detailIndex],
         status: 'success',
+        existing_count: existingCount,
+        unimported_count: Array.isArray(pending) ? Math.max(0, pending.length - imported.length) : undefined,
         imported_count: Array.isArray(imported) ? imported.length : 0,
         error: undefined,
       };
@@ -484,6 +523,8 @@ export async function importAllAccountsFromTransferJson(
     imported_count: item.imported_count,
     skipped: item.status === 'skipped',
     error: item.status === 'failed' ? item.error : undefined,
+    existing_count: item.existing_count,
+    unimported_count: item.unimported_count,
   }));
 
   const importedCount = details.reduce((sum, item) => sum + item.imported_count, 0);
