@@ -124,29 +124,42 @@ export function UsageBreakdown({ range }: { range: CodexSessionUsageRange }) {
   </div>;
 }
 
+function CombinedUsageContent() {
+  const { t } = useTranslation();
+  const [range, setRange] = useState<CodexSessionUsageRange>('all');
+  const [refresh, setRefresh] = useState(0);
+  return <div className="combined-usage-body">
+    <div className="combined-usage-controls">
+      <label>{t('codex.sessionUsage.range.label')}
+        <select value={range} onChange={event => setRange(event.target.value as CodexSessionUsageRange)}>
+          {ranges.map(value => <option key={value} value={value}>{t('codex.sessionUsage.range.' + value)}</option>)}
+        </select>
+      </label>
+      <button type="button" className="btn btn-secondary btn-sm" onClick={() => setRefresh(n => n + 1)}>
+        <RefreshCw size={14} /> {t('common.refresh')}
+      </button>
+    </div>
+    <UsageBreakdown key={range + '-' + refresh} range={range} />
+    <CombinedUsageSpeed key={'speed-' + range + refresh} range={range} />
+  </div>;
+}
+
 export function CombinedTokenUsage() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const [range, setRange] = useState<CodexSessionUsageRange>('all');
-  const [refresh, setRefresh] = useState(0);
   return <section className="combined-usage">
     <button type="button" className="btn btn-secondary" aria-expanded={open}
       onClick={() => setOpen(value => !value)}>
       <ChartNoAxesCombined size={16} /> {t('combinedUsage.title')}
     </button>
-    {open && <div className="combined-usage-body">
-      <div className="combined-usage-controls">
-        <label>{t('codex.sessionUsage.range.label')}
-          <select value={range} onChange={event => setRange(event.target.value as CodexSessionUsageRange)}>
-            {ranges.map(value => <option key={value} value={value}>{t('codex.sessionUsage.range.' + value)}</option>)}
-          </select>
-        </label>
-        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setRefresh(n => n + 1)}>
-          <RefreshCw size={14} /> {t('common.refresh')}
-        </button>
-      </div>
-      <UsageBreakdown key={range + '-' + refresh} range={range} />
-      <CombinedUsageSpeed key={'speed-' + range + refresh} range={range} />
-    </div>}
+    {open && <CombinedUsageContent />}
   </section>;
+}
+
+export function CombinedUsagePage() {
+  const { t } = useTranslation();
+  return <main className="main-content combined-usage">
+    <header className="page-heading"><h1>{t('combinedUsage.title')}</h1></header>
+    <CombinedUsageContent />
+  </main>;
 }

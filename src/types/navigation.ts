@@ -2,6 +2,7 @@ import { isPlatformAvailable } from './platform';
 
 export type Page =
   | 'dashboard'
+  | 'combined-usage'
   | 'manual'
   | 'api-relay'
   | 'overview'
@@ -42,6 +43,7 @@ export type Page =
 /** Pages that tray / floating-card restore may navigate to after main-window recreate. */
 export const MAIN_WINDOW_NAVIGABLE_PAGES: readonly Page[] = [
   'dashboard',
+  'combined-usage',
   'manual',
   'api-relay',
   'overview',

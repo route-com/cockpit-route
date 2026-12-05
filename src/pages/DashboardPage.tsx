@@ -1,4 +1,3 @@
-import { CombinedTokenUsage } from '../components/usage/CombinedTokenUsage';
 import {
   getRecommendedCodebuddyAccount,
   getRecommendedCodebuddyCnAccount,
@@ -3836,8 +3835,6 @@ export function DashboardPage({
           <AnnouncementCenter onNavigate={onNavigate} variant="inline" trigger="button" />
         </div>
       </div>
-
-      <CombinedTokenUsage />
 
       {grokActionMessage && (
         <div className={`action-message ${grokActionMessage.tone}`} role="alert">
