@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cockpit route1.0.0</title>
+    <title>cockpit route1.1.0</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -135,7 +135,7 @@
         if (!splash || !failure || !failure.hidden) return;
         var retry = failure.querySelector('button');
         if (/^zh\b/i.test(navigator.language)) {
-          failure.querySelector('p').textContent = 'cockpit route1.0.0 启动失败。';
+          failure.querySelector('p').textContent = 'cockpit route1.1.0 启动失败。';
           retry.textContent = '重新加载';
         }
         splash.querySelector('.app-boot-progress').hidden = true;
@@ -158,12 +158,12 @@
 
   <body>
     <div id="app-boot-splash" aria-hidden="true">
-      <div class="app-boot-mark">cockpit route1.0.0</div>
+      <div class="app-boot-mark">cockpit route1.1.0</div>
       <div class="app-boot-progress" data-mode="indeterminate">
         <div class="app-boot-bar" id="app-boot-bar"></div>
       </div>
       <div id="app-boot-failure" hidden>
-        <p role="alert">cockpit route1.0.0 failed to start.</p>
+        <p role="alert">cockpit route1.1.0 failed to start.</p>
         <button type="button">Reload</button>
       </div>
     </div>

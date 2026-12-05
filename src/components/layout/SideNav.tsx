@@ -92,7 +92,7 @@ const PAGE_PLATFORM_MAP: Partial<Record<Page, PlatformId>> = {
 };
 
 const APP_DISPLAY_NAME =
-  import.meta.env.VITE_COCKPIT_TOOLS_PROFILE === 'dev' ? 'cockpit route1.0.0 Dev' : 'cockpit route1.0.0';
+  import.meta.env.VITE_COCKPIT_TOOLS_PROFILE === 'dev' ? 'cockpit route1.1.0 Dev' : 'cockpit route1.1.0';
 
 const CLASSIC_NAV_MIN_SCALE = 0.85;
 const CLASSIC_NAV_SCALE_EPSILON = 0.004;

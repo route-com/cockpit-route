@@ -1,12 +1,14 @@
-# cockpit route1.0.0
+# cockpit route1.1.0
 
 route-com 基于 jlcodes99 的 Cockpit Tools v1.5.6 制作的非商业衍生版，沿用 CC BY-NC-SA 4.0。以下保留上游使用说明、作者署名及第三方致谢。[上游版本](https://github.com/jlcodes99/cockpit-tools/tree/v1.5.6) · [许可证](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)
 
 ## Route 版下载与用量统计
 
-从 [Route 版发布页](https://github.com/route-com/cockpit-route/releases/tag/v1.0.0) 下载 Apple Silicon 版。它与原版共用本机 Cockpit 数据，切换使用前请退出另一个版本。此版本通过发布页手动更新。
+已发布的 1.0.0 可从 [Route 版发布页](https://github.com/route-com/cockpit-route/releases/tag/v1.0.0) 下载 Apple Silicon 版。它与原版共用本机 Cockpit 数据，切换使用前请退出另一个版本。此版本通过发布页手动更新。
 
 - **仪表盘 → 综合 Token 用量**。按同一时间范围查看 Codex 本地会话与 Antigravity 的实测合计、各自用量和额外估算值。也可以从 Codex 的会话用量详情进入。
+- **Codex → 账号总览 → 所有工作区额度**。选择登录账号即可查看各工作区返回的额度窗口和重置时间。服务未授权的空间会单独标明。
+- 综合用量新增按日趋势、按模型明细、缓存、估算费用与速度样本。Codex 的最终回复按整轮耗时计算字符/秒，含工具和等待时间；有流式计时的请求另列 Token/秒和首 Token 等待中位数。
 - **Antigravity → Token 用量 → 合并导入用量**。在另一台电脑退出 Antigravity，把会话数据复制到这台电脑，再选取包含 `conversations/` 或 `brain/` 的 `antigravity` 数据目录。使用 CLI 的历史可从 `antigravity-cli` 目录单独导入。在 Mac 的访达中按 ⇧⌘G 可前往 `~/.gemini/antigravity`。
 - 导入记录保存在本机。重复会话按会话 ID 只计一次，同一 ID 优先采用实测回合更多的快照。历史可按日期和模型筛选。导入用量不恢复聊天正文。
 - 此版本的 Mac 安装包使用本地临时签名，未经过 Apple 公证。

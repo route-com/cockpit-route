@@ -1,3 +1,4 @@
+import { CodexWorkspaceQuotas } from '../components/codex/CodexWorkspaceQuotas';
 import { openProxyManagement } from '../utils/proxyManagementNavigation';
 import { CodexDeviceRestrictions } from "../components/codex/CodexDeviceRestrictions";
 import { resolveCodexAccountDisplayName } from "../utils/codexAccountDisplayName";
@@ -226,6 +227,8 @@ export function CodexAccountsView(props: CodexAccountsViewProps) {
         tabPlacement={topLayout.placement}
       />
 
+      {activeTab === "overview" && <CodexWorkspaceQuotas accounts={accounts} mask={maskAccountText}
+        onLogin={account => openCodexAddModal("oauth", account)} />}
       {activeTab === "overview" && <CodexDeviceRestrictions accounts={accounts} maskAccountText={maskAccountText} />}
 
       {storageError && (

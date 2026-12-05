@@ -72,3 +72,12 @@ pub async fn antigravity_set_rehydrate_enabled(
         .await
         .map_err(|e| format!("Antigravity rehydrate hook toggle task failed: {e}"))?
 }
+
+#[tauri::command]
+pub async fn combined_usage_speed(source: String, start: i64, end: i64) -> Result<antigravity_token_usage::speed::SpeedSample, String> {
+    tokio::task::spawn_blocking(move || match source.as_str() {
+        "codex" => antigravity_token_usage::speed::codex(start, end),
+        "antigravity" => antigravity_token_usage::speed::antigravity(start, end),
+        _ => Err("Unknown usage source".into()),
+    }).await.map_err(|e| e.to_string())?
+}

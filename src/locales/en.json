@@ -1,4 +1,43 @@
 {
+  "analysis": {
+    "speed": "Output speed and latency",
+    "speedNote": "Codex characters/s counts Unicode code points in the final reply over the entire turn, including tools and waiting. Token rates divide measured output by total generation time. Samples within the selected period cover up to 8 recent sessions, the last 2 MiB of each Codex log, up to 128 generation records per Antigravity session, and the latest page of gateway requests. Missing timings appear as —.",
+    "measure": "Source",
+    "rate": "Weighted rate",
+    "first": "Median first response",
+    "coverage": "Samples (rate / first response)",
+    "charRate": "Codex · final reply / whole turn",
+    "codexRate": "Codex · matched gateway requests",
+    "agRate": "Antigravity · streaming output",
+    "charUnit": " chars/s",
+    "input": "Input",
+    "output": "Output",
+    "cache": "Cache",
+    "thinking": "Thinking",
+    "activity": "Activity",
+    "cost": "Est. USD",
+    "turns": "turns",
+    "requests": "requests",
+    "countNote": "Codex cache counts cached input; Antigravity counts cache reads and writes. Recorded totals come from each app. Costs use estimated model API pricing.",
+    "trend": "Daily recorded tokens",
+    "models": "Usage by model and app",
+    "model": "Model"
+  },
+  "workspaceQuotas": {
+    "personal": "Personal workspace",
+    "authorize": "Sign in to this workspace",
+    "chooseSpace": "Choose this workspace during authorization, then refresh.",
+    "title": "All workspace quotas",
+    "login": "Login",
+    "space": "Workspace",
+    "plan": "Plan",
+    "quota": "Remaining · resets",
+    "partial": "Workspace discovery is incomplete. Showing identified workspaces.",
+    "noWindow": "No quota window reported",
+    "empty": "No identified workspaces",
+    "signIn": "Add a Codex OAuth account first.",
+    "failed": "Could not read workspaces. Check the login and network, then refresh."
+  },
   "combinedUsage": {
     "importWarnings": "The scan reported {{count}} warnings. Only readable records were merged.",
     "import": "Merge usage from folder",
@@ -824,7 +863,7 @@
         "failed": "Failed to connect to Codex: {{error}}"
       }
     },
-    "appName": "cockpit route1.0.0",
+    "appName": "cockpit route1.1.0",
     "collapse": "Collapse",
     "confirmDelete": "Confirm Delete",
     "confirmDeleteTag": "Confirm Tag Deletion",
@@ -2322,7 +2361,7 @@
       "proxyUrlRequired": "Proxy URL cannot be empty when global proxy is enabled."
     },
     "about": {
-      "appName": "cockpit route1.0.0",
+      "appName": "cockpit route1.1.0",
       "slogan": "Professional Account Solution",
       "author": "Author",
       "wechat": "WeChat",

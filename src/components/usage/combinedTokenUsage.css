@@ -11,3 +11,8 @@
 .combined-usage th, .combined-usage td { padding: 8px 4px; border-bottom: 1px solid var(--border-light); text-align: end; }
 .combined-usage th:first-child { text-align: start; }
 .combined-usage small { display: block; color: var(--text-secondary); }
+.combined-scroll { overflow-x: auto; }
+.combined-scroll th, .combined-scroll td { white-space: nowrap; padding-inline: 8px; }
+.combined-usage-body > *, .combined-usage-body section { margin-block: 12px; }
+.combined-usage-body details summary, .combined-usage-body h4 { font-size: 1rem; font-weight: 600; }
+.combined-note { font-size: .85rem; color: var(--text-secondary); line-height: 1.55; }

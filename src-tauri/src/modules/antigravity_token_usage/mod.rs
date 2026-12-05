@@ -20,6 +20,7 @@ pub mod pricing;
 pub mod protobuf;
 pub mod rehydrate;
 pub mod scanner;
+pub mod speed;
 pub mod types;
 
 use std::fs::{self, File};
